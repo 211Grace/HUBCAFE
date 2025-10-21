@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- to tell the browser and search engines what language webpage is written in -->
+
+<head>
+    <!-- meta charset helps test display correctly across all browsers and languages -->
+    <!-- meta name viewport tells browser how to display page on different devices -->
+    <!-- UTF-8 is like a translator that helps browsers understand letters, symbols and emojis from all languages -->
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewind Hub Café</title>
+    <link rel="stylesheet" href="sytle.css">
+</head>
+
+<body>
+    <header class="mainHeader">
+         <nav>
+            <h1 id="coffeePlace">Rewind Hub Café</h1>
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link active">About</a></li>
+                    <li><a href="#menu" class="nav-link active">Menu</a></li>
+                    <li><a href="#gallery" class="nav-link active">Gallery</a></li>
+                    <li><a href="#contact" class="nav-link active">Contact</a></li>
+                        
+                        <!-- the hashtage refers to an ID on the same page -->
+                </ul>
+            </nav>
+    </header>
+    <main>
+        <section id="home">
+            <!-- Modal -->
+            <div id="change-background" class="modal">
+                <div class="close" onclick="document.getElementById('change-background').style.display = 'none'">x</div>
+                <div id="colors">
+                    <p id="ivory"> ivory</p>
+                    <p id="wheat"> wheat</p>
+                    <p id="taupe"> taupe</p>
+                    <p id="sandyBrwn"> Sandy Brown</p>
+                </div>
+                <!-- <div id="colorChange"></div>  -->
+            </div>
+        <!-- Title of page -->
+        <h2 style="text-align: center;">&#9749;Welcome to Coffee Hub &#9749;</h2>
+        <p style="text-align: center;">Your daily dose of warmth and good vibes</p>
+
+        <!-- Welcome button -->
+         <button id="WelcomeBtn"> Click me!</button>
+         <button id="colorBtn" onclick="document.getElementById('change-background').style.display = 'flex'">Change background</button>
+
+         <!-- Todays special -->
+          <button id="speciaTitle"  onclick="todaysSpecial()">&#9749; Today's special</button>
+          <p id="todaysSpecial"></p>
+        </section>
+        <!-- <hr> is a horizontal line in the page -->
+        <hr>
+
+        <!-- About us section -->
+        <section id="about">
+            <h4>About us</h4>
+                <p>Coffee Hub is a cozy café where you can relax, meet friends, or enjoy your favorite coffee.</p>
+               <p>We serve freshly brewed drinks and homemade treats.</p>  
+               <p>We are passionate about brewing the perfect cup</p>
+        </section>
+
+        <!-- menu section -->
+        <section id="menu">
+            <h5>Our menu</h5>
+            <ul>
+                <li>Espresso - R25</li>
+                <li>Cappuccino - R30</li>
+                <li>Latte - R35</li>
+                <li>Mocha - R38</li>
+                <li>Chocolate croissant - R22</li>
+            </ul>
+        </section>
+
+        <!-- gallery selection -->
+        <section id="gallery">
+            <h6> Gallery</h6>
+            <p>Here are some of our favorite drinks:</p>
+            <div class="gallery">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/1280px-A_small_cup_of_coffee.JPG"
+                alt="Cup of coffee" style="width: 300px;height:400px">
+            <img src="https://as1.ftcdn.net/v2/jpg/14/22/89/18/1000_F_1422891886_IBILu6SN3PoOc8s5ntccRTOLVvI1bs4N.jpg"
+                alt="Cup of latte" style="width: 300px;height:400px">
+            <img src="https://as2.ftcdn.net/v2/jpg/16/79/28/99/1000_F_1679289967_8tDOmff3M6KzJqDWexIfuOasTqM1mixZ.jpg"
+                alt="Cup of Cappuccino" style="width: 300px;height:400px">
+                </div>
+        </section>
+        <!-- adding 'alt' is giving a short description of the picture incase someone cannot see it or because they are using a screen reader -->
+
+        <!-- contact section -->
+        <section id="contact">
+            <h6>Contact us</h6>
+            <p>&#128205; Address: 21A Galway Street, Germiston</p>
+            <p>&#128241; Phone: 0847595802</p>
+            <p>&#128231; Email: hello@coffehub.com</p>
+        </section>
+
+        <hr>
+        <button id="topBtn">&#8593; Back to top</button>
+    </main>
+    <footer>
+        <p style="text-align: center;">&#169; 2025 Coffee Hub. All rights reserved</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
