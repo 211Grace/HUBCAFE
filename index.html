@@ -1,110 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- to tell the browser and search engines what language webpage is written in -->
-
 <head>
-    <!-- meta charset helps test display correctly across all browsers and languages -->
-    <!-- meta name viewport tells browser how to display page on different devices -->
-    <!-- UTF-8 is like a translator that helps browsers understand letters, symbols and emojis from all languages -->
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rewind Hub Café</title>
-    <link rel="stylesheet" href="sytle.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewind Hub Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <header class="mainHeader">
-         <nav>
-            <h1 id="coffeePlace">Rewind Hub Café</h1>
-                <ul>
-                    <li><a href="#home" class="nav-link active">Home</a></li>
-                    <li><a href="#about" class="nav-link active">About</a></li>
-                    <li><a href="#menu" class="nav-link active">Menu</a></li>
-                    <li><a href="#gallery" class="nav-link active">Gallery</a></li>
-                    <li><a href="#contact" class="nav-link active">Contact</a></li>
-                        
-                        <!-- the hashtage refers to an ID on the same page -->
-                </ul>
-            </nav>
-    </header>
-    <main>
-        <section id="home">
-            <!-- Modal -->
-            <div id="change-background" class="modal">
-                <div class="close" onclick="document.getElementById('change-background').style.display = 'none'">x</div>
-                <div id="colors">
-                    <p id="ivory"> ivory</p>
-                    <p id="wheat"> wheat</p>
-                    <p id="taupe"> taupe</p>
-                    <p id="sandyBrwn"> Sandy Brown</p>
-                </div>
-                <!-- <div id="colorChange"></div>  -->
-            </div>
-        <!-- Title of page -->
-        <h2 style="text-align: center;">&#9749;Welcome to Coffee Hub &#9749;</h2>
-        <p style="text-align: center;">Your daily dose of warmth and good vibes</p>
 
-        <!-- Welcome button -->
-         <button id="WelcomeBtn"> Click me!</button>
-         <button id="colorBtn" onclick="document.getElementById('change-background').style.display = 'flex'">Change background</button>
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo"><span class="cup">☕</span> REWIND HUB</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+  </nav>
 
-         <!-- Todays special -->
-          <button id="speciaTitle"  onclick="todaysSpecial()">&#9749; Today's special</button>
-          <p id="todaysSpecial"></p>
-        </section>
-        <!-- <hr> is a horizontal line in the page -->
-        <hr>
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Open Daily · Germiston</div>
+      <h1 class="hero-title">Where time<br><em>slows down.</em></h1>
+      <p class="hero-sub">Artisanal coffee. Warm atmosphere. Unforgettable moments.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">View Our Menu</a>
+        <a href="#about" class="btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
 
-        <!-- About us section -->
-        <section id="about">
-            <h4>About us</h4>
-                <p>Coffee Hub is a cozy café where you can relax, meet friends, or enjoy your favorite coffee.</p>
-               <p>We serve freshly brewed drinks and homemade treats.</p>  
-               <p>We are passionate about brewing the perfect cup</p>
-        </section>
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="stat-item reveal">
+      <div class="stat-icon">☕</div>
+      <div class="stat-num" data-target="15000">0</div>
+      <div class="stat-label">Cups Served</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">⏱</div>
+      <div class="stat-num" data-target="3">0</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-icon">🫘</div>
+      <div class="stat-num" data-target="25">0</div>
+      <div class="stat-label">Coffee Varieties</div>
+    </div>
+  </div>
 
-        <!-- menu section -->
-        <section id="menu">
-            <h5>Our menu</h5>
-            <ul>
-                <li>Espresso - R25</li>
-                <li>Cappuccino - R30</li>
-                <li>Latte - R35</li>
-                <li>Mocha - R38</li>
-                <li>Chocolate croissant - R22</li>
-            </ul>
-        </section>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="reveal">
+      <p class="about-label">Our Story</p>
+      <h2 class="about-title">Crafting Moments,<br>One Cup at a Time</h2>
+      <p class="about-body">
+        Rewind Hub Café is a cozy corner where you can slow down, reconnect, and savour something beautiful.
+        We brew every cup with intention, using carefully sourced beans and a whole lot of love for the craft.
+      </p>
+      <div class="about-features">
+        <div class="feat-row">
+          <div class="feat-icon">🌿</div>
+          <div class="feat-text">
+            <h4>Locally Sourced Beans</h4>
+            <p>Ethically sourced from the finest farms</p>
+          </div>
+        </div>
+        <div class="feat-row">
+          <div class="feat-icon">🎨</div>
+          <div class="feat-text">
+            <h4>Expert Baristas</h4>
+            <p>Crafted by passionate coffee artists</p>
+          </div>
+        </div>
+        <div class="feat-row">
+          <div class="feat-icon">🏡</div>
+          <div class="feat-text">
+            <h4>Cozy Atmosphere</h4>
+            <p>Your home away from home</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-img-wrap reveal">
+      <img src="images/about.jpg" alt="Café interior">
+      <div class="about-badge">
+        <div class="num">3+</div>
+        <p>Years of Excellence</p>
+      </div>
+    </div>
+  </section>
 
-        <!-- gallery selection -->
-        <section id="gallery">
-            <h6> Gallery</h6>
-            <p>Here are some of our favorite drinks:</p>
-            <div class="gallery">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/1280px-A_small_cup_of_coffee.JPG"
-                alt="Cup of coffee" style="width: 300px;height:400px">
-            <img src="https://as1.ftcdn.net/v2/jpg/14/22/89/18/1000_F_1422891886_IBILu6SN3PoOc8s5ntccRTOLVvI1bs4N.jpg"
-                alt="Cup of latte" style="width: 300px;height:400px">
-            <img src="https://as2.ftcdn.net/v2/jpg/16/79/28/99/1000_F_1679289967_8tDOmff3M6KzJqDWexIfuOasTqM1mixZ.jpg"
-                alt="Cup of Cappuccino" style="width: 300px;height:400px">
-                </div>
-        </section>
-        <!-- adding 'alt' is giving a short description of the picture incase someone cannot see it or because they are using a screen reader -->
+  <!-- TODAY'S SPECIAL BANNER -->
+  <div class="special-banner reveal" id="specialBanner">
+    <div>
+      <p class="label">Today's Special</p>
+      <h3 id="specialName">Loading...</h3>
+      <p>Limited daily brew — ask your barista</p>
+    </div>
+    <button class="special-change" onclick="changeSpecial()">Reveal Today's Pick</button>
+  </div>
 
-        <!-- contact section -->
-        <section id="contact">
-            <h6>Contact us</h6>
-            <p>&#128205; Address: 21A Galway Street, Germiston</p>
-            <p>&#128241; Phone: 0847595802</p>
-            <p>&#128231; Email: hello@coffehub.com</p>
-        </section>
+  <!-- MENU -->
+  <section id="menu">
+    <p class="section-label reveal">Our Menu</p>
+    <h2 class="section-title reveal">Crafted With Passion</h2>
+    <div class="menu-filters reveal">
+      <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+      <button class="filter-btn" onclick="filterMenu('hot', this)">Hot</button>
+      <button class="filter-btn" onclick="filterMenu('cold', this)">Cold</button>
+      <button class="filter-btn" onclick="filterMenu('food', this)">Food</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
 
-        <hr>
-        <button id="topBtn">&#8593; Back to top</button>
-    </main>
-    <footer>
-        <p style="text-align: center;">&#169; 2025 Coffee Hub. All rights reserved</p>
-    </footer>
-    <script src="script.js"></script>
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <p class="section-label reveal">Testimonials</p>
+    <h2 class="section-title reveal">What Our Guests Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The best latte I've ever had! The atmosphere is so warm and inviting. Rewind Hub is my go-to spot for morning coffee."</p>
+        <p class="testimonial-name">Sarah M.</p>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Amazing cold brew and even better service. The baristas really know their craft. I recommend the mocha to everyone!"</p>
+        <p class="testimonial-name">James R.</p>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★☆</div>
+        <p class="testimonial-text">"A hidden gem! The cozy interior and quality coffee make this the perfect place to work or catch up with friends."</p>
+        <p class="testimonial-name">Emily C.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <p class="section-label reveal">Gallery</p>
+    <h2 class="section-title reveal">Life at Rewind Hub</h2>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="images/gallery-1.jpg" alt="Latte art">
+      </div>
+      <div class="gallery-item">
+        <img src="images/gallery-2.jpg" alt="Barista pouring">
+      </div>
+      <div class="gallery-item">
+        <img src="images/gallery-3.jpg" alt="Café interior">
+      </div>
+      <div class="gallery-item">
+        <img src="images/gallery-4.jpg" alt="Coffee and beans">
+      </div>
+      <div class="gallery-item">
+        <img src="images/gallery-5.jpg" alt="Croissant">
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">☕ REWIND HUB</div>
+        <p>Where every cup tells a story. Crafting exceptional coffee experiences in the heart of Germiston since 2022.</p>
+        <div class="footer-newsletter">
+          <p>Subscribe for updates & daily specials</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com" id="emailInput">
+            <button onclick="subscribe()">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="contact-row">
+          <span class="contact-icon">📍</span>
+          <span class="contact-text">21A Galway Street<br>Germiston</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-icon">📱</span>
+          <span class="contact-text">084 759 5802</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-icon">✉️</span>
+          <span class="contact-text">hello@rewindhub.co.za</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <div class="hours-row">
+          <div class="day">Monday – Friday</div>
+          <div class="time">7:00 AM – 8:00 PM</div>
+        </div>
+        <div class="hours-row">
+          <div class="day">Saturday</div>
+          <div class="time">8:00 AM – 9:00 PM</div>
+        </div>
+        <div class="hours-row">
+          <div class="day">Sunday</div>
+          <div class="time">9:00 AM – 6:00 PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Rewind Hub Café. All rights reserved.</span>
+      <span>Germiston, South Africa</span>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="script.js"></script>
+
 </body>
-
 </html>

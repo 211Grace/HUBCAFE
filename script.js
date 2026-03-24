@@ -1,73 +1,173 @@
-document.addEventListener('DOMContentLoaded', function () {
+// ============================================================
+// REWIND HUB CAFÉ — script.js
+// ============================================================
 
-    // // Welcome button
-    document.getElementById("WelcomeBtn").addEventListener("click", function () {
-        alert("Welcome to Rewind Hub Café! ☕ Enjoy your stay");
-    });
-        WelcomeBtn.innerText = "Hi There"
-    // back to top button
-    let topBtn = document.getElementById("topBtn");
-    
-    window.onscroll = function () {
-        if (this.document.body.scrollTop > 200 || this.document.documentElement.scrollTop > 200) {
-            topBtn.style.display = "block";
-        } else {
-            topBtn.style.display = "none";
-        }
-    }
+// ── MENU DATA ───────────────────────────────────────────────
+// Store your downloaded images in an "images" folder
+// next to your index.html and name them as shown below.
+// e.g.  images/espresso.jpg, images/cappuccino.jpg, etc.
 
-    topBtn.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+const menuItems = [
+  {
+    id: 1,
+    name: 'Espresso',
+    price: 'R25',
+    desc: 'Rich, bold, and full-bodied single shot',
+    type: 'hot',
+    img: 'images/espresso.jpg'
+  },
+  {
+    id: 2,
+    name: 'Cappuccino',
+    price: 'R30',
+    desc: 'Velvety foam over a double espresso',
+    type: 'hot',
+    img: 'images/cappuccino.jpg'
+  },
+  {
+    id: 3,
+    name: 'Latte',
+    price: 'R35',
+    desc: 'Smooth espresso with steamed milk layers',
+    type: 'hot',
+    img: 'images/latte.jpg'
+  },
+  {
+    id: 4,
+    name: 'Mocha',
+    price: 'R38',
+    desc: 'Espresso, chocolate, steamed milk & cream',
+    type: 'hot',
+    img: 'images/mocha.jpg'
+  },
+  {
+    id: 5,
+    name: 'Iced Cold Brew',
+    price: 'R40',
+    desc: 'Slow-steeped 24hr cold extraction',
+    type: 'cold',
+    img: 'images/cold-brew.jpg'
+  },
+  {
+    id: 6,
+    name: 'Choc Croissant',
+    price: 'R22',
+    desc: 'Flaky, buttery, and freshly baked daily',
+    type: 'food',
+    img: 'images/croissant.jpg'
+  }
+];
 
-        topBtn.innerText = "Scroll Up"
-    // this section makes the back to top button appear only when the user scrolls down the page
-    // It first gets the button element using its ID 
-    // When the user scrolls, the function checks how far they have scrolled
-    // If the scroll position is more than 200px, it shows the button
-    // Otherwise it hides the button again
-    
+const specials = [
+  'Caramel Cappuccino',    // Sunday
+  'Hazelnut Latte',        // Monday
+  'Vanilla Iced Coffee',   // Tuesday
+  'Mocha Delight',         // Wednesday
+  'Espresso Macchiato',    // Thursday
+  'Pumpkin Spice Latte',   // Friday
+  'Classic Americano'      // Saturday
+];
 
-    // Today's special changing daily
-    const specials = [
-        "Caramel Cappuccino",
-        "Hazelnut Cappuccino",
-        "Vanilla iced Coffe",
-        "Mocha Delight",
-        "Espresso Macchiato",
-        "Pumpkin Spice Latte",
-        "Classic Americano"
-    ];
-    const today = new Date().getDay();
-    function todaysSpecial(){
-        document.getElementById("todaysSpecial").textContent = `Todays Special is :${specials[today]}!`;
-    };
-   todaysSpecial()
 
-    function changeBg() {
-       document.getElementById("change-background").style.display = "flex";
+// ── MENU RENDER ─────────────────────────────────────────────
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menuGrid');
+  const filtered = filter === 'all'
+    ? menuItems
+    : menuItems.filter(item => item.type === filter);
 
-           const body = document.body;
-    const color1 = document.getElementById("ivory")
-    color1.addEventListener("click",()=>{
-        body.style.backgroundColor = "#f8f3ed"
-    });
-    const color2 = document.getElementById("wheat")
-    color2.addEventListener("click",()=>{
-        body.style.backgroundColor = "#f5deb3"
-    });
-    const color3 = document.getElementById("taupe")
-    color3.addEventListener("click",()=>{
-        body.style.backgroundColor = "#d7ccc8"
-    });
-    const color4 = document.getElementById("sandyBrwn")
-    color4.addEventListener("click", ()=>{
-        body.style.backgroundColor = "#c8b6a6ff"
-    })
-    }
+  grid.innerHTML = filtered.map(item => `
+    <div class="menu-card reveal">
+      <img src="${item.img}" alt="${item.name}" loading="lazy">
+      <div class="menu-card-body">
+        <div class="menu-card-top">
+          <h3>${item.name}</h3>
+          <span class="menu-price">${item.price}</span>
+        </div>
+        <p class="menu-desc">${item.desc}</p>
+        <button class="menu-card-btn">Order Now</button>
+      </div>
+    </div>
+  `).join('');
 
-    changeBg()
+  setTimeout(() => observeReveal(), 50);
+}
 
- 
+
+// ── FILTER ──────────────────────────────────────────────────
+function filterMenu(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(type);
+}
+
+
+// ── TODAY'S SPECIAL ─────────────────────────────────────────
+function changeSpecial() {
+  const today = new Date().getDay();
+  document.getElementById('specialName').textContent = specials[today];
+}
+
+
+// ── SUBSCRIBE ───────────────────────────────────────────────
+function subscribe() {
+  const input = document.getElementById('emailInput');
+  if (input.value.includes('@')) {
+    alert('You\'re subscribed! ☕ Thanks for joining.');
+    input.value = '';
+  } else {
+    alert('Please enter a valid email address.');
+  }
+}
+
+
+// ── NAV SCROLL ──────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+const topBtn = document.getElementById('topBtn');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  navbar.classList.toggle('scrolled', y > 50);
+  topBtn.classList.toggle('show', y > 300);
 });
 
+
+// ── COUNTER ANIMATION ───────────────────────────────────────
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  let current = 0;
+  const step = Math.ceil(target / 60);
+
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current.toLocaleString() + '+';
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+
+// ── SCROLL REVEAL ───────────────────────────────────────────
+function observeReveal() {
+  const elements = document.querySelectorAll('.reveal:not(.visible)');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const counter = entry.target.querySelector('.stat-num');
+        if (counter) animateCounter(counter);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  elements.forEach(el => observer.observe(el));
+}
+
+
+// ── INIT (runs when page has fully loaded) ──────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderMenu();
+  changeSpecial();
+  observeReveal();
+});
